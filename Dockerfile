@@ -10,7 +10,11 @@ RUN gulp
 
 
 # Build Golang binary
-FROM golang:1.15.2 AS build-golang
+# Bumped from 1.15.2 (upstream default) to a patched 1.25 toolchain:
+# Go 1.22.x is affected by CVE-2025-68121 (crypto/tls session resumption
+# certificate validation bypass), fixed in 1.24.13 / 1.25.7 / 1.26.0-rc.3.
+# Floating "1.25" so rebuilds automatically pick up future 1.25.x security patches.
+FROM golang:1.25 AS build-golang
 
 WORKDIR /go/src/github.com/gophish/gophish
 COPY . .
